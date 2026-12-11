@@ -36,7 +36,7 @@ class RecipeApp extends StatelessWidget {
         ),
         navigationBarTheme: NavigationBarThemeData(
           backgroundColor: Colors.white,
-          indicatorColor: burgundy.withOpacity(0.12),
+          indicatorColor: burgundy.withValues(alpha: 0.12),
         ),
       ),
       home: const MainShell(),
