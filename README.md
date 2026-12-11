@@ -6,7 +6,7 @@ A Flutter recipe app that lets you browse recipes by category, search for meals,
 
 - **Name:** Shrestha Arun
 - **Student ID:** 2025591178
-- **Course:** Mobile App Design (Flutter), Semester 2026-2 — Final Project
+- **Course:** Mobile App Design (Flutter), Semester 2026-2, Final Project
 
 ## Flutter version
 
@@ -24,17 +24,18 @@ PASTE THE FIRST LINE OF `flutter --version` HERE
 - Bottom navigation bar with Home, Search, and Favorites
 - Loading indicators and error messages with a Retry button on every screen that uses the API
 - About screen with my name, student ID, and photo
+- Custom app name (RecipeHub) and color theme
 
 ## Optional extensions implemented
 
-- None yet
+- None
 
 ## How to run
 
 1. Install the [Flutter SDK](https://docs.flutter.dev/get-started/install) and set up an Android or iOS emulator.
 2. Clone this repository:
    ```
-   git clone https://github.com/<username>/mobile-app-final-2025591178.git
+   git clone https://github.com/shresthaarun011-spec/mobile-app-final-2025591178.git
    cd mobile-app-final-2025591178
    ```
 3. Install the packages:
