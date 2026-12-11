@@ -44,6 +44,23 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  // Used by pull-to-refresh: keeps the current grid on screen while loading
+  Future<void> _refresh() async {
+    try {
+      final result = await _api.fetchCategories();
+      if (!mounted) return;
+      setState(() {
+        _categories = result;
+        _error = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not refresh. Check your connection.')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -91,16 +108,20 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
     }
-    return GridView.builder(
-      padding: const EdgeInsets.all(16),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
-        childAspectRatio: 0.95,
+    return RefreshIndicator(
+      onRefresh: _refresh,
+      child: GridView.builder(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          crossAxisSpacing: 16,
+          mainAxisSpacing: 16,
+          childAspectRatio: 0.95,
+        ),
+        itemCount: _categories.length,
+        itemBuilder: (context, index) => _CategoryTile(category: _categories[index]),
       ),
-      itemCount: _categories.length,
-      itemBuilder: (context, index) => _CategoryTile(category: _categories[index]),
     );
   }
 }
