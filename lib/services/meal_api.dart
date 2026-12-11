@@ -51,4 +51,15 @@ class MealApi {
     if (list == null) return [];
     return list.map((json) => Meal.fromJson(json)).toList();
   }
+
+  Future<Meal?> fetchRandomMeal() async {
+    final response = await http.get(Uri.parse('$baseUrl/random.php'));
+    if (response.statusCode != 200) {
+      throw Exception('Failed to load random meal');
+    }
+    final data = jsonDecode(response.body);
+    final List? list = data['meals'];
+    if (list == null || list.isEmpty) return null;
+    return Meal.fromJson(list.first);
+  }
 }

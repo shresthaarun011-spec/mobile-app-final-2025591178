@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../services/meal_api.dart';
 import 'about_screen.dart';
+import 'meal_detail_screen.dart';
 import 'meal_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -61,12 +62,42 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  // Asks the API for a random meal, then opens its detail screen
+  Future<void> _openRandomMeal() async {
+    try {
+      final meal = await _api.fetchRandomMeal();
+      if (!mounted) return;
+      if (meal == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No random meal found. Try again.')),
+        );
+        return;
+      }
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => MealDetailScreen(mealId: meal.id),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not load a random meal. Check your connection.')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('RecipeHub'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.casino_outlined),
+            tooltip: 'Random meal',
+            onPressed: _openRandomMeal,
+          ),
           IconButton(
             icon: const Icon(Icons.info_outline),
             tooltip: 'About',
