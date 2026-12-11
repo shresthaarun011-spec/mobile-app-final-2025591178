@@ -46,6 +46,20 @@ class _MealListScreenState extends State<MealListScreen> {
     }
   }
 
+  // Used by pull-to-refresh: keeps the current list on screen while loading
+  Future<void> _refresh() async {
+    try {
+      final result = await _api.fetchMealsByCategory(widget.category.name);
+      if (!mounted) return;
+      setState(() => _meals = result);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not refresh. Check your connection.')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -82,24 +96,28 @@ class _MealListScreenState extends State<MealListScreen> {
     if (_meals.isEmpty) {
       return const Center(child: Text('No meals in this category.'));
     }
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: _meals.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
-      itemBuilder: (context, index) {
-        final meal = _meals[index];
-        return MealCard(
-          meal: meal,
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => MealDetailScreen(mealId: meal.id),
-              ),
-            );
-          },
-        );
-      },
+    return RefreshIndicator(
+      onRefresh: _refresh,
+      child: ListView.separated(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        itemCount: _meals.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          final meal = _meals[index];
+          return MealCard(
+            meal: meal,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => MealDetailScreen(mealId: meal.id),
+                ),
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }
