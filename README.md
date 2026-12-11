@@ -28,7 +28,8 @@ PASTE THE FIRST LINE OF `flutter --version` HERE
 
 ## Optional extensions implemented
 
-- None
+- Random Meal button (dice icon on the Home screen)
+- Pull-to-refresh on the Home and meal list screens
 
 ## How to run
 
