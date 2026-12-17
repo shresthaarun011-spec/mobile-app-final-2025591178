@@ -164,9 +164,9 @@ class _CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
+      color: Colors.deepOrange,
       elevation: 1,
-      shadowColor: Colors.black26,
+      shadowColor: Colors.deepOrange,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),

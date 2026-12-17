@@ -22,7 +22,7 @@ class AboutScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(4),
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white,
+                  color: Colors.deepOrange,
                 ),
                 child: ClipOval(
                   child: Image.asset(
@@ -57,7 +57,7 @@ class AboutScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Colors.deepOrange,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Column(

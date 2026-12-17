@@ -67,7 +67,7 @@ class _SearchScreenState extends State<SearchScreen> {
               decoration: InputDecoration(
                 hintText: 'Search for a meal, e.g. chicken',
                 filled: true,
-                fillColor: Colors.white,
+                fillColor: Colors.deepOrange,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.arrow_forward),

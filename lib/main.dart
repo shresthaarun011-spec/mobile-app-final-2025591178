@@ -10,9 +10,9 @@ class RecipeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const burgundy = Color(0xFF7A1F2B);
-    const cream = Color(0xFFFAF6F0);
-    const ink = Color(0xFF2B2420);
+    const burgundy = Color.fromARGB(255, 238, 80, 12);
+    const cream = Color.fromARGB(255, 250, 84, 7);
+    const ink = Color.fromARGB(255, 247, 95, 8);
 
     return MaterialApp(
       title: 'RecipeHub',
@@ -22,8 +22,8 @@ class RecipeApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: burgundy),
         scaffoldBackgroundColor: cream,
         appBarTheme: const AppBarTheme(
-          backgroundColor: cream,
-          foregroundColor: ink,
+          backgroundColor: Colors.deepOrange,
+          foregroundColor: Colors.deepOrange,
           elevation: 0,
           centerTitle: true,
           titleTextStyle: TextStyle(
@@ -35,8 +35,8 @@ class RecipeApp extends StatelessWidget {
           ),
         ),
         navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: Colors.white,
-          indicatorColor: burgundy.withValues(alpha: 0.12),
+          backgroundColor: Colors.deepOrange,
+          indicatorColor: const Color.fromARGB(255, 248, 101, 17).withValues(alpha: 0.12),
         ),
       ),
       home: const MainShell(),

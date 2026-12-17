@@ -67,7 +67,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               onPressed: _toggleFavorite,
               icon: Icon(
                 _isFavorite ? Icons.favorite : Icons.favorite_border,
-                color: _isFavorite ? const Color(0xFF7A1F2B) : null,
+                color: _isFavorite ? const Color.fromARGB(255, 243, 109, 7) : null,
               ),
             ),
         ],
@@ -158,7 +158,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Colors.deepOrange,
               borderRadius: BorderRadius.circular(16),
             ),
             child: Column(
